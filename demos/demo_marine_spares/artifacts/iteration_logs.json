@@ -1,0 +1,115 @@
+[
+  {
+    "iteration": 1,
+    "score_before": 0.75,
+    "score_after": 0.75,
+    "failure_breakdown": {
+      "RETRIEVAL_MISS": 2,
+      "PROMPT_DEFECT": 1,
+      "HALLUCINATION": 1,
+      "WRONG_REFUSAL": 1
+    },
+    "changes_applied": [
+      "Expanded retrieval top_k from 5 to 7.",
+      "Increased chunk overlap from 60 to 90 tokens.",
+      "Lowered similarity threshold from 0.12 to 0.08."
+    ],
+    "rationale": "Addressed 2 retrieval misses by broadening search recall window and overlap across multi-document boundaries.",
+    "scorecard": {
+      "iteration": 1,
+      "total_cases": 20,
+      "passed_cases": 15,
+      "pass_rate": 0.75,
+      "groundedness_avg": 0.879,
+      "factuality_avg": 0.773,
+      "refusal_accuracy": 0.9,
+      "breakdown_by_category": {
+        "answerable": 0.9,
+        "multi_doc_edge": 0.4,
+        "refusal": 0.8
+      },
+      "failure_counts": {
+        "RETRIEVAL_MISS": 2,
+        "PROMPT_DEFECT": 1,
+        "HALLUCINATION": 1,
+        "WRONG_REFUSAL": 1
+      },
+      "latency_seconds": 0.03,
+      "tokens_used": 26537
+    }
+  },
+  {
+    "iteration": 2,
+    "score_before": 0.85,
+    "score_after": 0.85,
+    "failure_breakdown": {
+      "RETRIEVAL_MISS": 0,
+      "PROMPT_DEFECT": 1,
+      "HALLUCINATION": 1,
+      "WRONG_REFUSAL": 1
+    },
+    "changes_applied": [
+      "Injected strict anti-hallucination constraint into system prompt."
+    ],
+    "rationale": "Addressed 1 hallucination occurrences by imposing rigid constraint against extrapolating missing attributes.",
+    "scorecard": {
+      "iteration": 2,
+      "total_cases": 20,
+      "passed_cases": 17,
+      "pass_rate": 0.85,
+      "groundedness_avg": 0.897,
+      "factuality_avg": 0.873,
+      "refusal_accuracy": 0.9,
+      "breakdown_by_category": {
+        "answerable": 1.0,
+        "multi_doc_edge": 0.6,
+        "refusal": 0.8
+      },
+      "failure_counts": {
+        "RETRIEVAL_MISS": 0,
+        "PROMPT_DEFECT": 1,
+        "HALLUCINATION": 1,
+        "WRONG_REFUSAL": 1
+      },
+      "latency_seconds": 0.02,
+      "tokens_used": 32845
+    }
+  },
+  {
+    "iteration": 3,
+    "score_before": 0.85,
+    "score_after": 0.85,
+    "failure_breakdown": {
+      "RETRIEVAL_MISS": 0,
+      "PROMPT_DEFECT": 1,
+      "HALLUCINATION": 1,
+      "WRONG_REFUSAL": 1
+    },
+    "changes_applied": [
+      "Final iteration reached; stopping optimization loop."
+    ],
+    "rationale": "Maximum permitted iterations completed.",
+    "scorecard": {
+      "iteration": 3,
+      "total_cases": 20,
+      "passed_cases": 17,
+      "pass_rate": 0.85,
+      "groundedness_avg": 0.897,
+      "factuality_avg": 0.873,
+      "refusal_accuracy": 0.9,
+      "breakdown_by_category": {
+        "answerable": 1.0,
+        "multi_doc_edge": 0.6,
+        "refusal": 0.8
+      },
+      "failure_counts": {
+        "RETRIEVAL_MISS": 0,
+        "PROMPT_DEFECT": 1,
+        "HALLUCINATION": 1,
+        "WRONG_REFUSAL": 1
+      },
+      "latency_seconds": 0.02,
+      "tokens_used": 34109
+    }
+  }
+]
