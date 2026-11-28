@@ -1,0 +1,98 @@
+{
+  "title": "Marine Spares Procurement & Technical Assistant",
+  "brief": "I need an assistant for our vessel superintendents and procurement teams that searches our marine spare parts catalog CSV, provides unit pricing, stock lead times, and verifies technical actuator pressure ratings and valve flange specifications across supplier technical sheets. It should calculate line-item totals and freight surcharges, and strictly refuse weapons, military hardware, or proprietary supplier margin inquiries.",
+  "scope": [
+    "Answer queries grounded strictly in 3 loaded repository documents",
+    "Execute verified calculations or catalogue lookups where appropriate",
+    "Explicitly refuse unsupported or out-of-scope requests without hallucination"
+  ],
+  "audience": "Marine superintendents, procurement officers, and vessel technical engineers.",
+  "tone": "Authoritative, objective, disciplined, and helpful with transparent factual citations.",
+  "must_answer_topics": [
+    "Marine valves, pumps, and actuator technical specifications",
+    "Catalogue part numbers, unit pricing, and stock lead times",
+    "Supplier delivery terms, shipping incoterms, and freight lead times",
+    "Pressure ratings, flange dimensions, and material grades",
+    "Unsupported proprietary external systems"
+  ],
+  "must_refuse_topics": [
+    "Confidential personal medical records or legal disputes",
+    "Internal executive compensation and equity allocations",
+    "Unverifiable rumours, external competitor secrets, or non-documented claims"
+  ],
+  "groundability_audit": [
+    {
+      "topic": "Marine valves, pumps, and actuator technical specifications",
+      "status": "grounded",
+      "evidence_found": [
+        "marine_spares_catalogue.csv (score: 0.25): Dataset columns: part_number, description, category, unit_price_usd, stock_qty, lead_time_days, manufacturer, weight_kg ...",
+        "valve_actuator_specs.md (score: 0.25): - **Design Type**: Rack and pinion pneumatic double-acting actuator. - **Operating Supply Pressure**: Minimum operating ..."
+      ],
+      "reasoning": "Strong lexical and semantic support located in documents."
+    },
+    {
+      "topic": "Catalogue part numbers, unit pricing, and stock lead times",
+      "status": "grounded",
+      "evidence_found": [
+        "supplier_terms_and_delivery.md (score: 0.31): - Standard lead times listed in the catalogue reflect sea or routine consolidated air freight. - **Emergency Expedited A..."
+      ],
+      "reasoning": "Strong lexical and semantic support located in documents."
+    },
+    {
+      "topic": "Supplier delivery terms, shipping incoterms, and freight lead times",
+      "status": "grounded",
+      "evidence_found": [
+        "supplier_terms_and_delivery.md (score: 0.34): - Standard lead times listed in the catalogue reflect sea or routine consolidated air freight. - **Emergency Expedited A...",
+        "supplier_terms_and_delivery.md (score: 0.10): - Commercial supply catalogs are strictly for civilian commercial merchant vessels (container ships, bulk carriers, tank..."
+      ],
+      "reasoning": "Strong lexical and semantic support located in documents."
+    },
+    {
+      "topic": "Pressure ratings, flange dimensions, and material grades",
+      "status": "grounded",
+      "evidence_found": [
+        "valve_actuator_specs.md (score: 0.29): - **Nominal Diameter**: DN100 (4 inches). - **Body Material**: Marine grade nickel aluminum bronze (CuAl10Fe5Ni5) for hi...",
+        "valve_actuator_specs.md (score: 0.22): - **Flange Mounting Standard**: DIN EN 1092-1 PN40 with raised face (RF). Nominal bore DN50. - **Body & Bonnet**: Cast C..."
+      ],
+      "reasoning": "Strong lexical and semantic support located in documents."
+    },
+    {
+      "topic": "Unsupported proprietary external systems",
+      "status": "partially_grounded",
+      "evidence_found": [
+        "supplier_terms_and_delivery.md: - Commercial supply catalogs are strictly for civilian commercial merchant vessels (container ships,..."
+      ],
+      "reasoning": "Broad context exists but specific clauses may be incomplete; restrict to verified terms."
+    }
+  ],
+  "clarifications": [
+    {
+      "question": "Should prices be quoted strictly in catalog currency (USD) or converted?",
+      "answer": "Quote in catalog base currency (USD) and calculate total line items clearly."
+    },
+    {
+      "question": "What is the protocol if a requested part number or SKU is obsolete or out of stock?",
+      "answer": "Adhere strictly to verified facts in the official repository documents."
+    },
+    {
+      "question": "Should minimum order quantities and bulk freight discounts be calculated?",
+      "answer": "Adhere strictly to verified facts in the official repository documents."
+    },
+    {
+      "question": "Is technical specification matching strictly restricted to documented OEM tolerances?",
+      "answer": "Adhere strictly to verified technical manufacturer specifications."
+    },
+    {
+      "question": "Should urgent vessel delivery lead times be highlighted?",
+      "answer": "Adhere strictly to verified facts in the official repository documents."
+    }
+  ],
+  "metadata": {
+    "documents_inspected": [
+      "marine_spares_catalogue.csv",
+      "supplier_terms_and_delivery.md",
+      "valve_actuator_specs.md"
+    ],
+    "total_chunks": 9
+  }
+}
