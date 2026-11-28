@@ -1,0 +1,9 @@
+part_number,description,category,unit_price_usd,stock_qty,lead_time_days,manufacturer,weight_kg
+BF-V-400,4-inch Wafer Butterfly Valve Cast Bronze,Valves,1250.00,18,14,Nordica Marine,14.5
+GV-HP-250,High-Pressure Globe Valve DIN PN40 Carbon Steel,Valves,1850.00,7,21,Valvetech Marine,26.0
+CP-SW-80,Centrifugal Seawater Cooling Pump Bronze Impeller,Pumps,4800.00,4,21,Nordica Marine,78.0
+PN-ACT-12,Pneumatic Double-Acting Quarter-Turn Actuator,Actuators,890.00,12,10,AeroTorque Marine,8.2
+EL-ACT-400,Electric Multi-Turn Actuator 440V 3-Phase IP68,Actuators,2400.00,5,28,AeroTorque Marine,32.0
+GSK-MAN-01,Diesel Engine Cylinder Head Gasket Overhaul Kit,Overhaul Kits,320.00,45,5,MAN Energy Parts,2.5
+FLT-HYD-10,High-Pressure Hydraulic Return Line Filter Element,Filters,145.00,60,3,HydraClean Global,1.2
+INJ-NOZ-08,Main Engine Fuel Injection Nozzle Tip Assembly,Fuel Injection,680.00,22,14,DieselTech Marine,3.8
