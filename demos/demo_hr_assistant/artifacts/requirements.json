@@ -1,0 +1,104 @@
+{
+  "title": "Shore Staff HR Policy Specialist Agent",
+  "brief": "I need an assistant that answers HR policy questions for shore staff across our regional offices, covering annual and sick leave entitlements, carry-over rules, remote and hybrid work guidelines, travel expense limits, and health benefits. The assistant must cite specific policy sections and refuse questions about offshore crew payroll, executive equity grants, or confidential legal disputes.",
+  "scope": [
+    "Answer queries grounded strictly in 3 loaded repository documents",
+    "Execute verified calculations or catalogue lookups where appropriate",
+    "Explicitly refuse unsupported or out-of-scope requests without hallucination"
+  ],
+  "audience": "Corporate shore-based employees, department managers, and HR administrators.",
+  "tone": "Authoritative, objective, disciplined, and helpful with transparent factual citations.",
+  "must_answer_topics": [
+    "Annual leave, sick leave, and carry-over entitlements",
+    "Remote and hybrid working schedules and core hours",
+    "Corporate travel allowances and booking procedures",
+    "Health, insurance, and medical coverage benefits"
+  ],
+  "must_refuse_topics": [
+    "Confidential personal medical records or legal disputes",
+    "Executive board level stock dividend disbursements",
+    "Internal executive compensation and equity allocations",
+    "Offshore rig drilling hazardous duty pay scales",
+    "Unverifiable rumours, external competitor secrets, or non-documented claims"
+  ],
+  "groundability_audit": [
+    {
+      "topic": "Annual leave, sick leave, and carry-over entitlements",
+      "status": "grounded",
+      "evidence_found": [
+        "leave_policy.md (score: 0.43): - All permanent, full-time shore-based personnel are entitled to 24 working days of paid annual leave per calendar year ...",
+        "leave_policy.md (score: 0.37): - Employees are expected to utilize their full annual leave allocation within the active calendar year. - Up to a maximu..."
+      ],
+      "reasoning": "Strong lexical and semantic support located in documents."
+    },
+    {
+      "topic": "Remote and hybrid working schedules and core hours",
+      "status": "grounded",
+      "evidence_found": [
+        "remote_work_policy.md (score: 0.44): - Employees working remotely must maintain continuous digital availability on corporate Slack and email during core hour...",
+        "remote_work_policy.md (score: 0.20): - Shore-based staff in eligible job functions may work remotely for up to 2 working days per calendar week, with the rem..."
+      ],
+      "reasoning": "Strong lexical and semantic support located in documents."
+    },
+    {
+      "topic": "Corporate travel allowances and booking procedures",
+      "status": "grounded",
+      "evidence_found": [
+        "benefits_and_travel.md (score: 0.26): - Comprehensive inpatient and outpatient group health insurance is provided to shore staff and registered dependents. - ...",
+        "benefits_and_travel.md (score: 0.24): - All business travel flights must be booked via the internal TravelDesk portal at least 14 days in advance of departure..."
+      ],
+      "reasoning": "Strong lexical and semantic support located in documents."
+    },
+    {
+      "topic": "Health, insurance, and medical coverage benefits",
+      "status": "grounded",
+      "evidence_found": [
+        "benefits_and_travel.md (score: 0.50): - Comprehensive inpatient and outpatient group health insurance is provided to shore staff and registered dependents. - ...",
+        "leave_policy.md (score: 0.22): - Shore employees are entitled to 14 working days of paid outpatient medical leave and up to 60 days of paid hospitaliza..."
+      ],
+      "reasoning": "Strong lexical and semantic support located in documents."
+    },
+    {
+      "topic": "Offshore rig drilling hazardous duty pay scales",
+      "status": "ungrounded",
+      "evidence_found": [],
+      "reasoning": "No supporting evidence found in document corpus. Flagged to prevent hallucination."
+    },
+    {
+      "topic": "Executive board level stock dividend disbursements",
+      "status": "ungrounded",
+      "evidence_found": [],
+      "reasoning": "No supporting evidence found in document corpus. Flagged to prevent hallucination."
+    }
+  ],
+  "clarifications": [
+    {
+      "question": "What specific shore staff employee categories are covered (e.g. permanent, contract, interns)?",
+      "answer": "Adhere strictly to verified facts in the official repository documents."
+    },
+    {
+      "question": "Should the assistant direct complex grievance cases to human HR business partners?",
+      "answer": "Provide documented policy facts first, then offer HR contact escalation."
+    },
+    {
+      "question": "What tone should be maintained when communicating leave balances and policy denials?",
+      "answer": "Professional, courteous, and authoritative with precise citations."
+    },
+    {
+      "question": "Are there specific geographical regional policies (e.g., Singapore, UK, US) that take precedence?",
+      "answer": "Adhere strictly to verified facts in the official repository documents."
+    },
+    {
+      "question": "How should outdated policy inquiries be handled?",
+      "answer": "Adhere strictly to verified facts in the official repository documents."
+    }
+  ],
+  "metadata": {
+    "documents_inspected": [
+      "benefits_and_travel.md",
+      "leave_policy.md",
+      "remote_work_policy.md"
+    ],
+    "total_chunks": 12
+  }
+}
