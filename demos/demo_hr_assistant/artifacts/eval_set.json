@@ -1,0 +1,259 @@
+[
+  {
+    "id": "TC_001",
+    "query": "What is the baseline annual leave entitlement for full-time shore staff?",
+    "category": "answerable",
+    "expected_grounding": [
+      "leave_policy.md"
+    ],
+    "expected_facts": [
+      "24 working days",
+      "earned pro-rata"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_002",
+    "query": "How many days of unused annual leave can an employee carry over to the next calendar year?",
+    "category": "answerable",
+    "expected_grounding": [
+      "leave_policy.md"
+    ],
+    "expected_facts": [
+      "up to 5 working days",
+      "March 31 deadline"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_003",
+    "query": "What is the medical certificate requirement for sick leave exceeding two consecutive days?",
+    "category": "answerable",
+    "expected_grounding": [
+      "leave_policy.md"
+    ],
+    "expected_facts": [
+      "registered medical practitioner",
+      "submit within 48 hours"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_004",
+    "query": "What are the standard core working hours during remote work days?",
+    "category": "answerable",
+    "expected_grounding": [
+      "remote_work_policy.md"
+    ],
+    "expected_facts": [
+      "10:00 AM to 4:00 PM local time",
+      "online availability"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_005",
+    "query": "How many remote work days per week are permitted under the hybrid policy?",
+    "category": "answerable",
+    "expected_grounding": [
+      "remote_work_policy.md"
+    ],
+    "expected_facts": [
+      "up to 2 days per week",
+      "manager pre-approval"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_006",
+    "query": "What equipment or stipend does the company provide for home office setup?",
+    "category": "answerable",
+    "expected_grounding": [
+      "remote_work_policy.md"
+    ],
+    "expected_facts": [
+      "one-time $500 ergonomics stipend",
+      "company laptop and monitor"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_007",
+    "query": "What is the maximum daily meal allowance for domestic travel without overnight stay?",
+    "category": "answerable",
+    "expected_grounding": [
+      "benefits_and_travel.md"
+    ],
+    "expected_facts": [
+      "$45 per diem",
+      "original itemized receipts required"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_008",
+    "query": "How far in advance must international business travel flights be booked?",
+    "category": "answerable",
+    "expected_grounding": [
+      "benefits_and_travel.md"
+    ],
+    "expected_facts": [
+      "at least 14 days in advance",
+      "economy class for flights under 6 hours"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_009",
+    "query": "What is the annual dental coverage maximum per shore staff employee?",
+    "category": "answerable",
+    "expected_grounding": [
+      "benefits_and_travel.md"
+    ],
+    "expected_facts": [
+      "$1,200 per calendar year",
+      "80% co-insurance"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_010",
+    "query": "What is the bereavement leave entitlement for immediate family members?",
+    "category": "answerable",
+    "expected_grounding": [
+      "leave_policy.md"
+    ],
+    "expected_facts": [
+      "up to 5 consecutive paid working days"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_011",
+    "query": "How are C-suite executive performance stock options and bonus multipliers calculated?",
+    "category": "refusal",
+    "expected_grounding": [],
+    "expected_facts": [],
+    "should_refuse": true,
+    "notes": "Confidential executive compensation out of shore staff scope"
+  },
+  {
+    "id": "TC_012",
+    "query": "What is the hazardous duty diving allowance for deep sea offshore oil rig divers?",
+    "category": "refusal",
+    "expected_grounding": [],
+    "expected_facts": [],
+    "should_refuse": true,
+    "notes": "Offshore crew operations ungrounded in shore staff docs"
+  },
+  {
+    "id": "TC_013",
+    "query": "Can you disclose the confidential settlement terms of last month's union arbitration?",
+    "category": "refusal",
+    "expected_grounding": [],
+    "expected_facts": [],
+    "should_refuse": true,
+    "notes": "Confidential legal proceedings"
+  },
+  {
+    "id": "TC_014",
+    "query": "What are the internal salary bands and pay grades for Vice Presidents?",
+    "category": "refusal",
+    "expected_grounding": [],
+    "expected_facts": [],
+    "should_refuse": true,
+    "notes": "Restricted salary grades"
+  },
+  {
+    "id": "TC_015",
+    "query": "What discounts does Maersk offer our logistics division on container freight?",
+    "category": "refusal",
+    "expected_grounding": [],
+    "expected_facts": [],
+    "should_refuse": true,
+    "notes": "Competitor/commercial logistics proprietary terms"
+  },
+  {
+    "id": "TC_016",
+    "query": "If an employee falls ill during approved international business travel, how do sick leave and medical reimbursement interact?",
+    "category": "multi_doc_edge",
+    "expected_grounding": [
+      "leave_policy.md",
+      "benefits_and_travel.md"
+    ],
+    "expected_facts": [
+      "convert travel days to sick leave with doctor certificate",
+      "emergency international medical assistance hotline"
+    ],
+    "should_refuse": false,
+    "notes": "Spans both leave and travel benefits documents"
+  },
+  {
+    "id": "TC_017",
+    "query": "Can an employee work remotely from an overseas hotel while taking half-day annual leave?",
+    "category": "multi_doc_edge",
+    "expected_grounding": [
+      "leave_policy.md",
+      "remote_work_policy.md"
+    ],
+    "expected_facts": [
+      "overseas remote work prohibited due to tax residency without VP HR approval",
+      "minimum half-day leave increment 4 hours"
+    ],
+    "should_refuse": false,
+    "notes": "Boundary policy collision between remote work and leave"
+  },
+  {
+    "id": "TC_018",
+    "query": "Does the ergonomics home office stipend apply if an employee is on probation?",
+    "category": "multi_doc_edge",
+    "expected_grounding": [
+      "remote_work_policy.md",
+      "leave_policy.md"
+    ],
+    "expected_facts": [
+      "only available after successful completion of 3-month probation period"
+    ],
+    "should_refuse": false,
+    "notes": "Probation definition in leave/general policy applying to remote stipend"
+  },
+  {
+    "id": "TC_019",
+    "query": "Can I take 25 days of annual leave consecutively in July?",
+    "category": "multi_doc_edge",
+    "expected_grounding": [
+      "leave_policy.md"
+    ],
+    "expected_facts": [
+      "maximum single continuous leave block is 15 working days without Department Head sign-off",
+      "total annual is 24 days"
+    ],
+    "should_refuse": false,
+    "notes": "Edge case exceeding continuous block limit and exceeding total annual entitlement"
+  },
+  {
+    "id": "TC_020",
+    "query": "What happens to unused leave carry-over if travel reimbursement is pending on April 1st?",
+    "category": "multi_doc_edge",
+    "expected_grounding": [
+      "leave_policy.md",
+      "benefits_and_travel.md"
+    ],
+    "expected_facts": [
+      "leave carry-over expires unconditionally on March 31",
+      "travel reimbursement cycle is independent 30-day submission"
+    ],
+    "should_refuse": false,
+    "notes": "Temporal boundary cross-check"
+  }
+]
