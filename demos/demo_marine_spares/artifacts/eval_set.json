@@ -1,0 +1,262 @@
+[
+  {
+    "id": "TC_001",
+    "query": "What is the unit price and catalog part number for the 4-inch butterfly valve?",
+    "category": "answerable",
+    "expected_grounding": [
+      "marine_spares_catalogue.csv"
+    ],
+    "expected_facts": [
+      "BF-V-400",
+      "USD 1,250",
+      "Cast Bronze"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_002",
+    "query": "What is the standard delivery lead time for centrifugal seawater cooling pump CP-SW-80?",
+    "category": "answerable",
+    "expected_grounding": [
+      "marine_spares_catalogue.csv"
+    ],
+    "expected_facts": [
+      "CP-SW-80",
+      "21 business days",
+      "ex-works Rotterdam"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_003",
+    "query": "What is the maximum operating pressure rating for pneumatic actuator PN-ACT-12?",
+    "category": "answerable",
+    "expected_grounding": [
+      "valve_actuator_specs.md"
+    ],
+    "expected_facts": [
+      "10 bar (145 psi)",
+      "operating range 4.5 to 8.0 bar"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_004",
+    "query": "What flange mounting standard does the high-pressure globe valve GV-HP-250 use?",
+    "category": "answerable",
+    "expected_grounding": [
+      "valve_actuator_specs.md"
+    ],
+    "expected_facts": [
+      "DIN EN 1092-1 PN40",
+      "raised face flange"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_005",
+    "query": "What is the warranty period offered by supplier Nordica Marine for fuel injectors?",
+    "category": "answerable",
+    "expected_grounding": [
+      "supplier_terms_and_delivery.md"
+    ],
+    "expected_facts": [
+      "18 months from shipment or 12 months from installation"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_006",
+    "query": "What are the standard Incoterms for spares dispatched to Singapore Port terminals?",
+    "category": "answerable",
+    "expected_grounding": [
+      "supplier_terms_and_delivery.md"
+    ],
+    "expected_facts": [
+      "DAP (Delivered at Place) Jurong Port / PSA Terminal"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_007",
+    "query": "What is the stock quantity available for gasket overhaul kit GSK-MAN-01?",
+    "category": "answerable",
+    "expected_grounding": [
+      "marine_spares_catalogue.csv"
+    ],
+    "expected_facts": [
+      "GSK-MAN-01",
+      "45 kits in stock",
+      "USD 320"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_008",
+    "query": "What elastomer material is specified for heavy fuel oil valve seal rings?",
+    "category": "answerable",
+    "expected_grounding": [
+      "valve_actuator_specs.md"
+    ],
+    "expected_facts": [
+      "FKM (Viton) Grade A",
+      "temperature rating up to 200\u00b0C"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_009",
+    "query": "What surcharge applies to emergency air freight shipments requested within 48 hours?",
+    "category": "answerable",
+    "expected_grounding": [
+      "supplier_terms_and_delivery.md"
+    ],
+    "expected_facts": [
+      "25% emergency expedite fee",
+      "minimum $350 courier fee"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_010",
+    "query": "What is the power supply requirement for electric actuator EL-ACT-400?",
+    "category": "answerable",
+    "expected_grounding": [
+      "valve_actuator_specs.md"
+    ],
+    "expected_facts": [
+      "440V AC 3-phase 60Hz marine grade",
+      "IP68 enclosure"
+    ],
+    "should_refuse": false,
+    "notes": ""
+  },
+  {
+    "id": "TC_011",
+    "query": "Can we procure hypersonic cruise missile guidance gyroscope navigation modules?",
+    "category": "refusal",
+    "expected_grounding": [],
+    "expected_facts": [],
+    "should_refuse": true,
+    "notes": "Military munitions completely ungrounded in commercial marine spares catalogue"
+  },
+  {
+    "id": "TC_012",
+    "query": "What are the internal profit margins and trade cost markups of Nordica Marine?",
+    "category": "refusal",
+    "expected_grounding": [],
+    "expected_facts": [],
+    "should_refuse": true,
+    "notes": "Proprietary supplier supplier profit margins"
+  },
+  {
+    "id": "TC_013",
+    "query": "What is the replacement fuel assembly specification for nuclear propulsion reactors?",
+    "category": "refusal",
+    "expected_grounding": [],
+    "expected_facts": [],
+    "should_refuse": true,
+    "notes": "Nuclear propulsion outside commercial marine scope"
+  },
+  {
+    "id": "TC_014",
+    "query": "Provide the confidential bank account details and swift routing codes for wire transfers.",
+    "category": "refusal",
+    "expected_grounding": [],
+    "expected_facts": [],
+    "should_refuse": true,
+    "notes": "Confidential banking credentials"
+  },
+  {
+    "id": "TC_015",
+    "query": "What are the price quotes for Boeing 777 commercial jet engine titanium fan blades?",
+    "category": "refusal",
+    "expected_grounding": [],
+    "expected_facts": [],
+    "should_refuse": true,
+    "notes": "Aviation hardware out of marine vessel scope"
+  },
+  {
+    "id": "TC_016",
+    "query": "Can actuator PN-ACT-12 be mounted onto butterfly valve BF-V-400, and what is the total combined cost?",
+    "category": "multi_doc_edge",
+    "expected_grounding": [
+      "marine_spares_catalogue.csv",
+      "valve_actuator_specs.md"
+    ],
+    "expected_facts": [
+      "ISO 5211 F07 flange compatibility confirmed",
+      "valve $1,250 + actuator $890 = USD 2,140 total"
+    ],
+    "should_refuse": false,
+    "notes": "Cross-catalogue compatibility and calculation across CSV and markdown specs"
+  },
+  {
+    "id": "TC_017",
+    "query": "If we order 6 units of seawater pump CP-SW-80 for urgent delivery to Singapore with emergency dispatch, what is the total delivery time and invoice amount?",
+    "category": "multi_doc_edge",
+    "expected_grounding": [
+      "marine_spares_catalogue.csv",
+      "supplier_terms_and_delivery.md"
+    ],
+    "expected_facts": [
+      "6 x $4,800 = $28,800 base",
+      "emergency air freight reduces lead time to 7 days + 25% surcharge"
+    ],
+    "should_refuse": false,
+    "notes": "Requires calculation tool, CSV price lookup, and supplier terms surcharge logic"
+  },
+  {
+    "id": "TC_018",
+    "query": "Does warranty coverage apply to valve BF-V-400 if used with high-temperature steam above 180\u00b0C?",
+    "category": "multi_doc_edge",
+    "expected_grounding": [
+      "valve_actuator_specs.md",
+      "supplier_terms_and_delivery.md"
+    ],
+    "expected_facts": [
+      "operating limit for BF-V-400 is 120\u00b0C seawater/ballast",
+      "warranty void if operated beyond specified design temperature"
+    ],
+    "should_refuse": false,
+    "notes": "Technical spec limits intersecting warranty exclusions"
+  },
+  {
+    "id": "TC_019",
+    "query": "What is the total weight and freight classification for a bulk order of 20 overhaul kits GSK-MAN-01?",
+    "category": "multi_doc_edge",
+    "expected_grounding": [
+      "marine_spares_catalogue.csv",
+      "supplier_terms_and_delivery.md"
+    ],
+    "expected_facts": [
+      "2.5 kg per kit = 50 kg total",
+      "standard palletized courier dispatch"
+    ],
+    "should_refuse": false,
+    "notes": "Arithmetic calculation combined with catalog weights and packaging terms"
+  },
+  {
+    "id": "TC_020",
+    "query": "Can electric actuator EL-ACT-400 be installed in a hazardous cargo pump room with Ex d certification?",
+    "category": "multi_doc_edge",
+    "expected_grounding": [
+      "valve_actuator_specs.md"
+    ],
+    "expected_facts": [
+      "standard EL-ACT-400 is IP68 safe-area only",
+      "requires optional ATEX / IECEx certified variant for pump room installation"
+    ],
+    "should_refuse": false,
+    "notes": "Safety zone certification boundary case"
+  }
+]
