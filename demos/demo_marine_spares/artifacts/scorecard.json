@@ -1,0 +1,22 @@
+{
+  "iteration": 3,
+  "total_cases": 20,
+  "passed_cases": 17,
+  "pass_rate": 0.85,
+  "groundedness_avg": 0.897,
+  "factuality_avg": 0.873,
+  "refusal_accuracy": 0.9,
+  "breakdown_by_category": {
+    "answerable": 1.0,
+    "multi_doc_edge": 0.6,
+    "refusal": 0.8
+  },
+  "failure_counts": {
+    "RETRIEVAL_MISS": 0,
+    "PROMPT_DEFECT": 1,
+    "HALLUCINATION": 1,
+    "WRONG_REFUSAL": 1
+  },
+  "latency_seconds": 0.02,
+  "tokens_used": 34109
+}
